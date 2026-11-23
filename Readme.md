@@ -28,14 +28,14 @@
 | 17 | Kode referensi Pertemuan 8 — [`code/pertemuan-08/`](./code/pertemuan-08/) | `app.ts`, `server.ts`, `client.ts`, `src/routes/buku.routes.ts`, `src/controller/buku.controller.ts`, `src/service/buku.service.ts`, `latihan.ts`, `README.md`, dan `.gitignore` — mini project referensi domain perpustakaan (TypeScript) |
 | 18 | [Pertemuan 9 — `pertemuan-09/09-Pertemuan-9.md`](./pertemuan-09/09-Pertemuan-9.md) | Authentication — identity, register/login, password hashing dengan `scrypt`, perbandingan session dan token, CBL, kuis, dan tugas |
 | 19 | Kode praktikum Pertemuan 9 — [`code/pertemuan-09/`](./code/pertemuan-09/) | `app.ts`, `server.ts`, `client.ts`, `src/routes/auth.routes.ts`, `src/controller/auth.controller.ts`, `src/service/auth.service.ts`, dan Prisma schema — API register/login dengan Express.js, SQLite, dan password hashing |
-| 20 | [Pertemuan 10 — `pertemuan-10/10-Pertemuan-10.md`](pertemuan-10/10-Pertemuan-10.md) | JWT dan Authorization — struktur JWT, access token, header `Authorization`, middleware authentication, role-based authorization, CBL, kuis, dan tugas |
-| 21 | Kode praktikum Pertemuan 10 — [`code/pertemuan-10/`](./code/pertemuan-10/) | `app.ts`, `server.ts`, `client.ts`, `src/service/token.service.ts`, `src/middleware/auth.middleware.ts`, route/controller auth dan protected, serta Prisma schema — protected API dengan role-based authorization |
-| 22 | [Pertemuan 11 — `pertemuan-11/11-Pertemuan-11.md`](pertemuan-11/11-Pertemuan-11.md) | Keamanan Backend dan API — input validation, SQL injection dan query terparameterisasi, security header, CORS, rate limiting, secret management, security checklist, kuis, dan tugas |
-| 23 | Kode praktikum Pertemuan 11 — [`code/pertemuan-11/`](./code/pertemuan-11/) | `app.ts`, `server.ts`, `client.ts`, `src/middleware/security.middleware.ts`, `src/middleware/validation.middleware.ts`, route/controller/service buku, dan README — API dengan lapisan keamanan |
-| 24 | [Pertemuan 12 — `pertemuan-12/12-Pertemuan-12.md`](pertemuan-12/12-Pertemuan-12.md) | Error Handling, Logging, dan Konfigurasi — alur error Express, `AppError`, error handler terpusat, logging terstruktur, korelasi request, konfigurasi environment tervalidasi, penghentian terkendali, kuis, dan tugas |
-| 25 | Kode praktikum Pertemuan 12 — [`code/pertemuan-12/`](./code/pertemuan-12/) | `app.ts`, `server.ts`, `client.ts`, `src/config/env.ts`, `src/logger/logger.ts`, `src/errors/app-error.ts`, `src/errors/error-handler.ts`, middleware request/keamanan/404, route/controller/service buku, dan README — API dengan ketahanan operasional |
-| 26 | [Pertemuan 13 — `pertemuan-13/13-Pertemuan-13.md`](./pertemuan-13/13-Pertemuan-13.md) | Testing REST API — lapisan unit dan integrasi, `node:test`, assertion, server port `0`, isolasi data, kasus positif dan negatif, kontrak response, alur perbaikan regresi, kuis, dan tugas |
-| 27 | Kode praktikum Pertemuan 13 — [`code/pertemuan-13/`](./code/pertemuan-13/) | `app.ts`, `server.ts`, `src/validation/buku.validation.ts`, `src/service/buku.service.ts`, `src/errors/app-error.ts`, `src/errors/error-handler.ts`, middleware, route/controller, `tests/`, dan koleksi Postman — test suite dengan `node:test`, `node:assert/strict`, dan Newman |
+| 20 | [Pertemuan 10 — `pertemuan-10/10-Pertemuan-10.md`](./pertemuan-10/10-Pertemuan-10.md) | JWT dan Authorization — struktur JWT, access token, header `Authorization`, `jwt.sign` dan `jwt.verify` dengan `HS256`, middleware authentication, role, status `401`/`403`, CBL, kuis, dan tugas |
+| 21 | Kode praktikum Pertemuan 10 — [`code/pertemuan-10/`](./code/pertemuan-10/) | `app.ts`, `server.ts`, `client.ts`, `src/service/token.service.ts`, `src/middleware/auth.middleware.ts`, route/controller auth dan protected, serta Prisma schema — protected API dengan `autentikasiWajib` dan `periksaRole` |
+| 22 | [Pertemuan 11 — `pertemuan-11/11-Pertemuan-11.md`](./pertemuan-11/11-Pertemuan-11.md) | Keamanan Backend dan API — input validation, SQL injection dan query terparameterisasi, `helmet`, CORS, rate limiting, secret management, security checklist, kuis, dan tugas |
+| 23 | Kode praktikum Pertemuan 11 — [`code/pertemuan-11/`](./code/pertemuan-11/) | `app.ts`, `server.ts`, `client.ts`, `src/middleware/security.middleware.ts`, `src/middleware/validation.middleware.ts`, route/controller/service buku, dan README — API dengan `helmet`, CORS selektif, dan `express-rate-limit` (`429`) |
+| 24 | [Pertemuan 12 — `pertemuan-12/12-Pertemuan-12.md`](./pertemuan-12/12-Pertemuan-12.md) | Error Handling, Logging, dan Konfigurasi — alur error Express 5, `AppError`, error handler terpusat, `P2002`/`P2025`, logging terstruktur, korelasi request, konfigurasi environment tervalidasi, penghentian terkendali, kuis, dan tugas |
+| 25 | Kode praktikum Pertemuan 12 — [`code/pertemuan-12/`](./code/pertemuan-12/) | `app.ts`, `server.ts`, `client.ts`, `src/config/env.ts`, `src/logger/logger.ts`, `src/errors/app-error.ts`, `src/errors/error-handler.ts`, middleware request/keamanan/404, route/controller/service buku, dan README — API dengan logging JSON, `X-Request-Id`, dan `SIGINT`/`SIGTERM` |
+| 26 | [Pertemuan 13 — `pertemuan-13/13-Pertemuan-13.md`](./pertemuan-13/13-Pertemuan-13.md) | Testing REST API — `node:test` dan `node:assert/strict`, test unit dan integrasi, port `0`, isolasi data, kasus positif dan negatif, kontrak response, alur perbaikan regresi, koleksi Postman dengan Newman, kuis, dan tugas |
+| 27 | Kode praktikum Pertemuan 13 — [`code/pertemuan-13/`](./code/pertemuan-13/) | `app.ts`, `server.ts`, `src/validation/`, `src/service/`, `src/errors/`, middleware, route/controller, `tests/unit/`, `tests/integration/`, `tests/helpers.ts`, dan `postman/` — 20 test dengan `node:test` dan 12 request Newman |
 
 ## Referensi Terkait
 
@@ -96,7 +96,7 @@
 - [Express.js — Routing](https://expressjs.com/en/guide/routing.html) — `express.Router()`, path resource, dan pemisahan endpoint per resource
 - [Express.js — Using middleware](https://expressjs.com/en/guide/using-middleware.html) — urutan pendaftaran middleware, error handler, dan 404
 - [MDN — HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) — pilihan status `201`, `404`, `204`, `400`, dan `500`
-- [Node.js — Error handling](https://nodejs.org/api/errors.html) — praktik error handling dan cara mengirim error antar lapisan
+- [Node.js — Error handling](https://nodejs.org/api/errors.html) — praktik error handling dan cara mengirim error antarlapisan
 
 ### 09-Pertemuan-9.md — Authentication
 
@@ -106,6 +106,43 @@
 - [Prisma — Database constraints](https://www.prisma.io/docs/orm/prisma-schema/data-model/models#defining-a-unique-field) — unique constraint untuk identitas akun
 - [OWASP — Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) — pengelolaan session dan cookie
 - [OWASP — JSON Web Token Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html) — risiko dan praktik penggunaan JWT
+
+### 10-Pertemuan-10.md — JWT dan Authorization
+
+- [JWT — Introduction](https://jwt.io/introduction) — struktur header, payload, signature, dan alur access token
+- [jsonwebtoken — API reference](https://github.com/auth0/node-jsonwebtoken) — `jwt.sign` dan `jwt.verify` dengan algoritma `HS256`
+- [MDN — Authorization header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Authorization) — pengiriman bearer token pada header request
+- [Node.js — Crypto](https://nodejs.org/api/crypto.html) — `scrypt` dan `timingSafeEqual` untuk verifikasi kata sandi
+- [Express.js — Using middleware](https://expressjs.com/en/guide/using-middleware.html) — middleware authentication dan pembatasan role pada route
+- [MDN — 401 Unauthorized](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401) dan [403 Forbidden](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403) — pembeda status untuk authentication dan authorization
+
+### 11-Pertemuan-11.md — Keamanan Backend dan API
+
+- [OWASP — API Security Top 10](https://owasp.org/API-Security/) — peta risiko API yang dipakai pada pemantik kasus
+- [OWASP — Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — prinsip validasi masukan dan allowlist
+- [Express.js — Security best practices](https://expressjs.com/en/advanced/best-practice-security.html) — security header dan pengamanan stack Express
+- [Helmet.js](https://helmetjs.github.io/) — middleware security header yang dipakai pada praktikum
+- [MDN — CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) — asal, method, dan header yang diizinkan
+- [express-rate-limit](https://github.com/express-rate-limit/express-rate-limit) — pembatasan laju request dan status `429`
+
+### 12-Pertemuan-12.md — Error Handling, Logging, dan Konfigurasi
+
+- [Express.js — Error handling](https://expressjs.com/en/guide/error-handling.html) — alur error Express 5 dan middleware berempat argumen
+- [Prisma — Error reference](https://www.prisma.io/docs/orm/reference/error-reference) — kode `P2002` dan `P2025` yang diterjemahkan menjadi status API
+- [Node.js — Console](https://nodejs.org/api/console.html) — penulisan log terstruktur ke `stdout` dan `stderr`
+- [Node.js — Process](https://nodejs.org/api/process.html) — sinyal `SIGINT` dan `SIGTERM` untuk penghentian terkendali
+- [Node.js — Errors](https://nodejs.org/api/errors.html) — perbedaan error operasional dan error pemrograman
+- [Node.js — Process events](https://nodejs.org/api/process.html) — penanganan `unhandledRejection` dan `uncaughtException`
+
+### 13-Pertemuan-13.md — Testing REST API
+
+- [Node.js — Test runner](https://nodejs.org/api/test.html) — `describe`, `it`, `beforeEach`, dan eksekusi `node --test`
+- [Node.js — Assert](https://nodejs.org/api/assert.html) — `node:assert/strict` untuk assertion status dan bentuk response
+- [Express.js — API reference](https://expressjs.com/en/5x/api.html) — `app.listen(0)` untuk server pada port yang dipilih sistem
+- [Postman — Collections](https://learning.postman.com/docs/collections/using-collections/) — penyimpanan request, folder, dan script assertion
+- [Newman CLI](https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/) — menjalankan koleksi dari command line
+- [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-overview/) — alternatif pengganti Newman; migrasi koleksi P13 memerlukan keputusan terpisah
+- [Postman — Migrate scripts from Newman to Postman CLI](https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli/) — rujukan konversi perintah Newman jika migrasi disetujui
 
 ### Timeline.md — Materi 16 Pertemuan
 
