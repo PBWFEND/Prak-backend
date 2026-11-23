@@ -34,6 +34,8 @@
 | 23 | Kode praktikum Pertemuan 11 — [`code/pertemuan-11/`](./code/pertemuan-11/) | `app.ts`, `server.ts`, `client.ts`, `src/middleware/security.middleware.ts`, `src/middleware/validation.middleware.ts`, route/controller/service buku, dan README — API dengan lapisan keamanan |
 | 24 | [Pertemuan 12 — `pertemuan-12/12-Pertemuan-12.md`](pertemuan-12/12-Pertemuan-12.md) | Error Handling, Logging, dan Konfigurasi — alur error Express, `AppError`, error handler terpusat, logging terstruktur, korelasi request, konfigurasi environment tervalidasi, penghentian terkendali, kuis, dan tugas |
 | 25 | Kode praktikum Pertemuan 12 — [`code/pertemuan-12/`](./code/pertemuan-12/) | `app.ts`, `server.ts`, `client.ts`, `src/config/env.ts`, `src/logger/logger.ts`, `src/errors/app-error.ts`, `src/errors/error-handler.ts`, middleware request/keamanan/404, route/controller/service buku, dan README — API dengan ketahanan operasional |
+| 26 | [Pertemuan 13 — `pertemuan-13/13-Pertemuan-13.md`](./pertemuan-13/13-Pertemuan-13.md) | Testing REST API — lapisan unit dan integrasi, `node:test`, assertion, server port `0`, isolasi data, kasus positif dan negatif, kontrak response, alur perbaikan regresi, kuis, dan tugas |
+| 27 | Kode praktikum Pertemuan 13 — [`code/pertemuan-13/`](./code/pertemuan-13/) | `app.ts`, `server.ts`, `src/validation/buku.validation.ts`, `src/service/buku.service.ts`, `src/errors/app-error.ts`, `src/errors/error-handler.ts`, middleware, route/controller, `tests/`, dan koleksi Postman — test suite dengan `node:test`, `node:assert/strict`, dan Newman |
 
 ## Referensi Terkait
 
