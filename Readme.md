@@ -164,6 +164,9 @@
 - [TypeScript — tsconfig reference](https://www.typescriptlang.org/tsconfig) — `outDir`, `rootDir`, dan `rewriteRelativeImportExtensions`
 - [Docker — Multi-stage builds](https://docs.docker.com/build/building/multi-stage/) — pemisahan tahap build dan runtime
 - [Docker — Compose file reference](https://docs.docker.com/compose/compose-file/) — `services`, `environment`, `healthcheck`, dan `volumes`
+- [Render — Free web services](https://render.com/docs/free) — referensi application host dengan free instance
+- [Railway — Free plan](https://docs.railway.com/pricing/free-plan) — referensi application host dengan free plan dan trial
+- [Supabase](https://supabase.com/) — referensi layanan PostgreSQL untuk database production atau pengujian
 - [Node.js — Process signals](https://nodejs.org/api/process.html#signal-events) — `SIGTERM`, `SIGINT`, dan penutupan proses
 - [The Twelve-Factor App — Config](https://12factor.net/config) — penyimpanan konfigurasi pada environment
 

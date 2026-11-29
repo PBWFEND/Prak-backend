@@ -48,7 +48,7 @@
 
 ## 1. Keterkaitan Pertemuan dengan RPS OBE
 
-Pertemuan 15 menutup CPMK118 pada fase **Quality dan Delivery**. Pada Minggu 13, aplikasi diperiksa melalui test. Pada Minggu 14, perilakunya dijelaskan melalui dokumentasi. Pada pertemuan ini, aplikasi disiapkan untuk deployment. Ketiga tahap tersebut saling berkaitan: test memeriksa perilaku aplikasi, dokumentasi menjelaskan cara penggunaannya, sedangkan deployment memastikan aplikasi dapat dijalankan pada lingkungan yang dituju.
+Pertemuan 15 menutup CPMK118 pada fase **Quality dan Delivery**. Pada Minggu 13, aplikasi diperiksa melalui test. Pada Minggu 14, perilakunya dijelaskan melalui dokumentasi. Pada pertemuan ini, aplikasi disiapkan untuk deployment. Ketiga tahap tersebut saling berkaitan: test memeriksa perilaku aplikasi, dokumentasi menjelaskan cara penggunaannya, sedangkan deployment memastikan aplikasi dapat dijalankan pada lingkungan yang dituju. Pengujian konfigurasi dapat dilakukan secara lokal dengan Docker atau melalui application host dan database yang menyediakan free tier, misalnya Render, Railway, dan Supabase sesuai fungsi layanannya.
 
 ```mermaid
 timeline
