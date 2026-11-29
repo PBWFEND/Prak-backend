@@ -19,7 +19,7 @@
 | 13 | 07 Des 2026 | CPMK118 | Testing REST API | Konsep unit/integration testing; test endpoint; positive/negative case; collection testing | Test suite untuk endpoint utama | Tugas 3 |
 | 14 | 14 Des 2026 | CPMK118 | API Documentation & Integration | OpenAPI/Swagger; dokumentasi endpoint; request/response schema; integrasi frontend/client | Dokumentasi API dan demo integrasi client | Tugas 3 |
 | 15 | 21 Des 2026 | CPMK118 | Deployment & Finalisasi Project | Build dan deployment; environment production; database production; Git; Docker pengantar; final review | Backend siap deploy + dokumentasi project | Proyek |
-| 16 | 28 Des 2026 | CPMK118 | UAS – Demo & Presentasi Final Project | Demo aplikasi; presentasi arsitektur dan API; pengujian; keamanan; evaluasi hasil project | Final project backend + presentasi | UAS |
+| 16 | 28 Des 2026 | CPMK118 | UAS – Pengumpulan Final Project Individual | Pemeriksaan akhir project; pengumpulan source code, dokumentasi, pengujian, keamanan, dan deployment melalui repository | Final project backend individual + repository lengkap | UAS |
 
 
 
@@ -48,4 +48,4 @@
 | 13 | 08 Des 2026 | CPMK118 | Testing REST API | Konsep unit/integration testing; test endpoint; positive/negative case; collection testing | Test suite untuk endpoint utama | Tugas 3 |
 | 14 | 15 Des 2026 | CPMK118 | API Documentation & Integration | OpenAPI/Swagger; dokumentasi endpoint; request/response schema; integrasi frontend/client | Dokumentasi API dan demo integrasi client | Tugas 3 |
 | 15 | 22 Des 2026 | CPMK118 | Deployment & Finalisasi Project | Build dan deployment; environment production; database production; Git; Docker pengantar; final review | Backend siap deploy + dokumentasi project | Proyek |
-| 16 | 29 Des 2026 | CPMK118 | UAS – Demo & Presentasi Final Project | Demo aplikasi; presentasi arsitektur dan API; pengujian; keamanan; evaluasi hasil project | Final project backend + presentasi | UAS |
+| 16 | 29 Des 2026 | CPMK118 | UAS – Pengumpulan Final Project Individual | Pemeriksaan akhir project; pengumpulan source code, dokumentasi, pengujian, keamanan, dan deployment melalui repository | Final project backend individual + repository lengkap | UAS |

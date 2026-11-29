@@ -36,6 +36,12 @@
 | 25 | Kode praktikum Pertemuan 12 — [`code/pertemuan-12/`](./code/pertemuan-12/) | `app.ts`, `server.ts`, `client.ts`, `src/config/env.ts`, `src/logger/logger.ts`, `src/errors/app-error.ts`, `src/errors/error-handler.ts`, middleware request/keamanan/404, route/controller/service buku, dan README — API dengan logging JSON, `X-Request-Id`, dan `SIGINT`/`SIGTERM` |
 | 26 | [Pertemuan 13 — `pertemuan-13/13-Pertemuan-13.md`](./pertemuan-13/13-Pertemuan-13.md) | Testing REST API — `node:test` dan `node:assert/strict`, test unit dan integrasi, port `0`, isolasi data, kasus positif dan negatif, kontrak response, alur perbaikan regresi, koleksi Postman dengan Newman, kuis, dan tugas |
 | 27 | Kode praktikum Pertemuan 13 — [`code/pertemuan-13/`](./code/pertemuan-13/) | `app.ts`, `server.ts`, `src/validation/`, `src/service/`, `src/errors/`, middleware, route/controller, `tests/unit/`, `tests/integration/`, `tests/helpers.ts`, dan `postman/` — 20 test dengan `node:test` dan 12 request Newman |
+| 28 | [Pertemuan 14 — `pertemuan-14/14-Pertemuan-14.md`](./pertemuan-14/14-Pertemuan-14.md) | Dokumentasi API dan Integrasi Client — OpenAPI 3.1, `info`/`servers`/`paths`/`components`, skema request dan response, `$ref`, contoh dan deskripsi, endpoint `/openapi.json` dan `/docs`, status error dan `requestId`, pemeriksaan kontrak, client dengan validasi status dan skema, kuis, dan tugas |
+| 29 | Kode praktikum Pertemuan 14 — [`code/pertemuan-14/`](./code/pertemuan-14/) | `app.ts`, `server.ts`, `client.ts`, `src/docs/`, route dokumentasi, route/controller/service/validasi buku, `tests/unit/`, `tests/integration/`, dan `tests/helpers.ts` — 24 test, kontrak OpenAPI 3.1, dan demo integrasi client pada port `3014` |
+| 30 | [Pertemuan 15 — `pertemuan-15/15-Pertemuan-15.md`](./pertemuan-15/15-Pertemuan-15.md) | Deployment dan Finalisasi Project — build TypeScript ke `dist/`, konfigurasi environment tervalidasi, variabel sensitif, database production, liveness dan readiness, graceful shutdown, logging JSON, Git, Docker multi-stage, Compose, preflight check, kuis, dan tugas |
+| 31 | Kode praktikum Pertemuan 15 — [`code/pertemuan-15/`](./code/pertemuan-15/) | `app.ts`, `server.ts`, `src/config/`, `src/health/`, `src/errors/`, middleware, route/controller/service/validasi buku, `scripts/preflight.ts`, `tests/unit/`, `tests/integration/`, `Dockerfile`, `compose.yaml`, dan `.env.example` — 24 test, build `dist/server.js`, dan port `3015` |
+| 32 | [Pertemuan 16 — `pertemuan-16/16-Pertemuan-16.md`](./pertemuan-16/16-Pertemuan-16.md) | UAS Final Project Individual — source code berbasis mini project Pertemuan 8, penyempurnaan Pertemuan 9–15, kriteria kelayakan, dokumentasi, bukti pengujian, deployment, pengumpulan repository, dan rubrik UAS |
+| 33 | Kode pendukung Pertemuan 16 — [`code/pertemuan-16/`](./code/pertemuan-16/) | `daftar-periksa-demo.ts` — pemeriksaan liveness, readiness, daftar resource, error 404, dan `requestId` sebelum pengumpulan |
 
 ## Referensi Terkait
 
@@ -143,6 +149,30 @@
 - [Newman CLI](https://learning.postman.com/docs/collections/using-newman-cli/command-line-integration-with-newman/) — menjalankan koleksi dari command line
 - [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-overview/) — alternatif pengganti Newman; migrasi koleksi P13 memerlukan keputusan terpisah
 - [Postman — Migrate scripts from Newman to Postman CLI](https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli/) — rujukan konversi perintah Newman jika migrasi disetujui
+
+### 14-Pertemuan-14.md — Dokumentasi API dan Integrasi Client
+
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) — struktur dokumen, `paths`, dan `components`
+- [Swagger UI](https://swagger.io/tools/swagger-ui/) — penampil dokumentasi yang membaca berkas OpenAPI
+- [JSON Schema](https://json-schema.org/) — dasar skema `type`, `required`, dan batas nilai pada OpenAPI 3.1
+- [MDN — Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) — request HTTP dari client dan penguraian response
+- [Express.js — API reference](https://expressjs.com/en/5x/api.html) — pengiriman JSON dan penetapan header pada route dokumentasi
+
+### 15-Pertemuan-15.md — Deployment dan Finalisasi Project
+
+- [Node.js — Command-line API](https://nodejs.org/api/cli.html) — `--env-file`, `--experimental-strip-types`, dan perilaku proses
+- [TypeScript — tsconfig reference](https://www.typescriptlang.org/tsconfig) — `outDir`, `rootDir`, dan `rewriteRelativeImportExtensions`
+- [Docker — Multi-stage builds](https://docs.docker.com/build/building/multi-stage/) — pemisahan tahap build dan runtime
+- [Docker — Compose file reference](https://docs.docker.com/compose/compose-file/) — `services`, `environment`, `healthcheck`, dan `volumes`
+- [Node.js — Process signals](https://nodejs.org/api/process.html#signal-events) — `SIGTERM`, `SIGINT`, dan penutupan proses
+- [The Twelve-Factor App — Config](https://12factor.net/config) — penyimpanan konfigurasi pada environment
+
+### 16-Pertemuan-16.md — UAS Final Project Individual
+
+- [Node.js — Fetch API](https://nodejs.org/api/globals.html#fetch) — pengujian endpoint dari skrip verifikasi sebelum pengumpulan
+- [MDN — HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) — rujukan status `201`, `400`, `404`, dan `409` pada dokumentasi API
+- [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) — kontrak API yang disertakan dalam repository
+- [Docker — Overview](https://docs.docker.com/get-started/docker-overview/) — penjelasan image, container, dan alur deployment
 
 ### Timeline.md — Materi 16 Pertemuan
 

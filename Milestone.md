@@ -11,7 +11,7 @@ Milestone disusun berdasarkan `Timeline.md`, dikelompokkan per capaian CPMK deng
 | M3 | UTS – Mini Project | Minggu 8 | SI-VA / SI-VB | **02 Nov 2026 / 03 Nov 2026** | CPMK117 | Mini project backend (REST API + database) + presentasi |
 | M4 | Keamanan & Keandalan | Minggu 9–12 | SI-VA / SI-VB | **30 Nov 2026 / 01 Des 2026** | CPMK118 | Register/login, protected API, security checklist, error handler + logger |
 | M5 | Quality & Delivery | Minggu 13–15 | SI-VA / SI-VB | **21 Des 2026 / 22 Des 2026** | CPMK118 | Test suite, dokumentasi API, backend siap deploy |
-| M6 | UAS – Final Project | Minggu 16 | SI-VA / SI-VB | **28 Des 2026 / 29 Des 2026** | CPMK118 | Final project backend + presentasi |
+| M6 | UAS – Final Project Individual | Minggu 16 | SI-VA / SI-VB | **28 Des 2026 / 29 Des 2026** | CPMK118 | Final project backend individual + repository lengkap |
 
 ---
 
@@ -116,20 +116,21 @@ Milestone disusun berdasarkan `Timeline.md`, dikelompokkan per capaian CPMK deng
 
 ---
 
-## M6 — UAS: Demo & Presentasi Final Project (CPMK118)
+## M6 — UAS: Pengumpulan Final Project Individual (CPMK118)
 
 **Periode:**
 - SI-VA: 28 Des 2026 (Minggu 16)
 - SI-VB: 29 Des 2026 (Minggu 16)
 
-**Tujuan:** Mahasiswa mampu mendemokan final project backend beserta arsitektur, API, pengujian, dan keamanannya.
+**Tujuan:** Mahasiswa mampu mengumpulkan final project backend individual yang mencakup arsitektur, API, pengujian, keamanan, dan deployment.
 
 ### Deliverables
-- [ ] Demo aplikasi + presentasi arsitektur dan API
-- [ ] Evaluasi hasil project
+- [ ] Source code final project backend individual
+- [ ] README, dokumentasi API, dan bukti pengujian
+- [ ] Konfigurasi deployment dan catatan retrospektif
 
 ### Kriteria Selesai
-- Final project backend dipresentasikan dengan aspek pengujian dan keamanan terpenuhi.
+- Final project backend di-push ke repository GitHub kelas dengan aspek pengujian, keamanan, dokumentasi, dan deployment terpenuhi.
 
 ---
 
