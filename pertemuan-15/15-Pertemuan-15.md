@@ -24,6 +24,7 @@
   - [6. Konfigurasi Environment yang Divalidasi](#6-konfigurasi-environment-yang-divalidasi)
   - [7. Variabel Environment dan Pengelolaan Rahasia](#7-variabel-environment-dan-pengelolaan-rahasia)
   - [8. Database Production](#8-database-production)
+    - [8.1 Menguji Konfigurasi dengan Layanan Free Tier](#81-menguji-konfigurasi-dengan-layanan-free-tier)
   - [9. Menjalankan Proses di Lingkungan Production](#9-menjalankan-proses-di-lingkungan-production)
   - [10. Liveness, Readiness, dan Pemeriksaan Kesehatan](#10-liveness-readiness-dan-pemeriksaan-kesehatan)
   - [11. Graceful Shutdown](#11-graceful-shutdown)
@@ -232,6 +233,32 @@ Contoh pada pertemuan ini belum membuka koneksi database. Meskipun demikian, `DA
 
 Jalankan migrasi sebagai langkah tersendiri, tidak di dalam `npm start`. Beberapa instance dapat aktif secara bersamaan. Jika setiap instance menjalankan migrasi, perubahan skema yang sama dapat diproses lebih dari sekali. Pola yang umum adalah menjalankan migrasi satu kali pada tahap rilis, kemudian menyalakan instance baru setelah skema siap.
 
+### 8.1 Menguji Konfigurasi dengan Layanan Free Tier
+
+Layanan yang menyediakan free tier dapat dipakai untuk menguji konfigurasi deployment tanpa langsung menggunakan infrastruktur berbayar. Gunakan layanan tersebut hanya untuk data latihan dan periksa ketentuan paketnya karena batas penyimpanan, waktu aktif, kuota request, dan masa berlaku dapat berubah.
+
+[Supabase](https://supabase.com/) dapat digunakan sebagai layanan PostgreSQL untuk project yang membutuhkan database production atau database uji jarak jauh. Supabase bukan tempat untuk menjalankan proses Node.js secara terus-menerus. Karena itu, arsitektur pengujian biasanya memisahkan database pada Supabase dari aplikasi backend yang dijalankan pada application host atau container host yang mendukung Node.js.
+
+Alur konfigurasi yang perlu dipahami:
+
+1. Buat project database dan ambil connection string dari dashboard layanan.
+2. Simpan connection string sebagai secret `DATABASE_URL` pada platform atau pada `.env` lokal yang tidak di-*commit*.
+3. Tetapkan `NODE_ENV=production` dan gunakan `PORT` yang diberikan application host. Jangan mengunci port platform pada kode.
+4. Jalankan migration production sesuai ORM yang digunakan, misalnya `prisma migrate deploy`.
+5. Jalankan `npm run preflight`, `npm run build`, dan test endpoint `/health` serta `/ready`.
+6. Periksa log, status response, dan kemampuan aplikasi membaca data dari database.
+
+Untuk menguji aplikasi secara gratis, gunakan application host atau container host yang menyediakan free tier atau trial sesuai kebijakan terbaru penyedia layanan. Supabase dapat tetap digunakan sebagai database, sedangkan Docker dapat dipakai untuk memastikan image yang dikirim ke host memiliki konfigurasi yang sama dengan pengujian lokal. Jangan menaruh `DATABASE_URL`, password, atau token pada Dockerfile, README, dan repository.
+
+Contoh layanan application host yang dapat dijadikan referensi:
+
+| Layanan | Kegunaan untuk latihan | Hal yang perlu diperhatikan |
+|:--------|:-----------------------|:-----------------------------|
+| [Render](https://render.com/docs/free) | Menjalankan backend sebagai free web service dari repository Git | Free service dapat dihentikan sementara setelah tidak menerima trafik dan memiliki batas jam penggunaan |
+| [Railway](https://docs.railway.com/pricing/free-plan) | Menjalankan service atau container dengan free plan dan trial untuk akun baru | Kuota penggunaan dan kredit trial terbatas; service dapat berhenti setelah kuota habis |
+
+Layanan tersebut hanya menjadi referensi untuk menguji konfigurasi deployment. Sebelum digunakan, baca kembali dokumentasi dan kebijakan terbaru penyedia layanan. Pastikan application membaca `PORT` dari environment, menyediakan `/health`, menyimpan secret pada konfigurasi platform, dan menggunakan database yang sesuai. Free tier tidak dimaksudkan untuk data penting atau layanan production tanpa pengamanan dan pemantauan yang memadai.
+
 ## 9. Menjalankan Proses di Lingkungan Production
 
 Perintah `npm start` menjalankan `node dist/server.js`. Pada praktikum, satu instance sudah cukup. Pada layanan nyata, platform atau process manager biasanya mengelola proses tersebut. Komponen itu dapat menyalakan ulang proses yang berhenti dan mengirimkan signal penghentian ketika instance diganti.
@@ -425,7 +452,17 @@ docker run --rm -e NODE_ENV=production \
   -e DATABASE_URL=file:/data/app.db -p 3015:3015 prak-backend-15
 ```
 
-Lingkungan penyusunan materi tidak memiliki Docker, sehingga image pada contoh ini belum diuji. Jalankan perintah tersebut pada komputer yang memiliki Docker aktif. Jika Docker belum tersedia, tetap periksa Dockerfile dan jelaskan bahwa pengujian image perlu dilakukan pada lingkungan yang sesuai.
+Perintah tersebut membangun image dari Dockerfile, lalu menjalankan container dengan konfigurasi production. Opsi `--rm` menghapus container setelah proses berhenti, sedangkan `-p 3015:3015` meneruskan port container ke port pada host. Image dapat diperiksa dengan `docker image ls`, dan container yang sedang berjalan dapat diperiksa dengan `docker ps`.
+
+Jika Docker belum tersedia, pasang Docker terlebih dahulu agar image dapat diuji. Pada macOS dan Windows, gunakan [Docker Desktop](https://docs.docker.com/desktop/), sedangkan pada Linux gunakan [Docker Engine](https://docs.docker.com/engine/install/) dan [Docker Compose Plugin](https://docs.docker.com/compose/install/linux/). Setelah instalasi selesai, pastikan Docker daemon aktif, lalu verifikasi pemasangan:
+
+```bash
+docker --version
+docker compose version
+docker run --rm hello-world
+```
+
+Setelah perintah verifikasi berhasil, ulangi `docker build` dan `docker run` pada contoh ini. Pengujian image perlu mencakup pemeriksaan bahwa container dapat dimulai, endpoint `/health` dapat diakses, dan proses berhenti dengan benar ketika menerima `SIGTERM`.
 
 ## 17. Preflight Check sebelum Deploy
 
@@ -534,7 +571,7 @@ Finalisasi mini project kelompok agar dapat dijalankan pada lingkungan productio
 5. `.env.example`, `.gitignore`, dan `.dockerignore` tersedia dan konsisten, serta Dockerfile multi-stage beserta `compose.yaml` disertakan.
 6. Skrip preflight mengembalikan exit code yang benar dan README memuat cara memasang, menguji, membangun, serta menjalankan project, termasuk daftar variabel environment.
 
-Sertakan catatan hasil pengujian: keluaran `npm test`, `npm run build`, `npm run preflight`, dan bukti penanganan `SIGTERM`. Jika Docker tidak tersedia pada komputer Anda, tuliskan hal itu secara jujur dan sertakan perintah yang akan dijalankan pada mesin dengan Docker.
+Sertakan catatan hasil pengujian: keluaran `npm test`, `npm run build`, `npm run preflight`, dan bukti penanganan `SIGTERM`. Jika Docker digunakan, sertakan pula hasil `docker build`, `docker run`, pemeriksaan endpoint `/health`, dan pemeriksaan `docker compose config`.
 
 ### Cara Pengumpulan — Push ke Repository GitHub Kelas
 
