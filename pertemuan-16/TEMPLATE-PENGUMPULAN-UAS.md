@@ -159,7 +159,22 @@ Dokumentasi API: [tautan relatif ke file OpenAPI atau URL dokumentasi].
 
 ## Struktur dan Arsitektur
 
-[Jelaskan alur request dari route, middleware, controller, service, hingga database sesuai implementasi.]
+Jelaskan alur request sesuai pembagian komponen pada project Anda. Ganti nama komponen pada diagram contoh berikut agar sama dengan implementasi; hapus atau tambahkan bagian jika arsitektur project berbeda.
+
+```mermaid
+flowchart LR
+    Client["Client"] --> RequestLog["Logging middleware<br/>requestId"]
+    RequestLog --> Router["Express Router"]
+    Router --> Middleware["Middleware<br/>validasi/auth jika diperlukan"]
+    Middleware --> Controller["Controller"]
+    Controller --> Service["Service"]
+    Service --> ORM["ORM / data access"]
+    ORM --> Database[("Database")]
+    Controller --> Success["Success response"]
+    Controller -. error .-> ErrorHandler["Central error handler"]
+    Service -. error .-> ErrorHandler
+    ErrorHandler --> ErrorResponse["Error response"]
+```
 
 ## Pengujian
 
@@ -289,7 +304,25 @@ Dokumentasi API: [`docs/openapi.yaml`](./docs/openapi.yaml).
 
 ## Struktur dan Arsitektur
 
-Request diterima oleh router Express.js dan melewati middleware authentication serta authorization pada endpoint yang memerlukannya. Controller memeriksa hasil validasi dan meneruskan use case ke service. Service menjalankan aturan bisnis dan mengakses database melalui Prisma. Error diteruskan ke error handler terpusat, sedangkan middleware logging mencatat `requestId` agar request dapat ditelusuri.
+Request dari client melewati middleware logging untuk memperoleh `requestId`, kemudian diteruskan ke router Express.js. Route yang memerlukan akses terbatas melewati middleware authentication dan authorization. Controller meneruskan operasi ke service, yang menjalankan aturan bisnis dan mengakses SQLite melalui Prisma. Hasil dikirim kembali sebagai response; error diteruskan ke error handler terpusat.
+
+```mermaid
+flowchart LR
+    Client["Client"] --> RequestLog["Logging middleware<br/>requestId"]
+    RequestLog --> Router["Express Router"]
+    Router --> Auth["Authentication / authorization middleware<br/>pada route tertentu"]
+    Auth --> Controller["Item controller"]
+    Controller --> Service["Item service"]
+    Service --> Prisma["Prisma ORM"]
+    Prisma --> Database[("SQLite")]
+    Database --> Prisma
+    Prisma --> Service
+    Service --> Controller
+    Controller --> Success["Success response"]
+    Controller -. error .-> ErrorHandler["Central error handler"]
+    Service -. error .-> ErrorHandler
+    ErrorHandler --> ErrorResponse["Error response"]
+```
 
 ## Pengujian
 
