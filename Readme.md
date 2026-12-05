@@ -42,6 +42,7 @@
 | 31 | Kode praktikum Pertemuan 15 — [`code/pertemuan-15/`](./code/pertemuan-15/) | `app.ts`, `server.ts`, `src/config/`, `src/health/`, `src/errors/`, middleware, route/controller/service/validasi buku, `scripts/preflight.ts`, `tests/unit/`, `tests/integration/`, `Dockerfile`, `compose.yaml`, dan `.env.example` — 24 test, build `dist/server.js`, dan port `3015` |
 | 32 | [Pertemuan 16 — `pertemuan-16/16-Pertemuan-16.md`](./pertemuan-16/16-Pertemuan-16.md) | UAS Final Project Individual — source code berbasis mini project Pertemuan 8, penyempurnaan Pertemuan 9–15, kriteria kelayakan, dokumentasi, bukti pengujian, deployment, pengumpulan repository, dan rubrik UAS |
 | 33 | Kode pendukung Pertemuan 16 — [`code/pertemuan-16/`](./code/pertemuan-16/) | `daftar-periksa-demo.ts` — pemeriksaan liveness, readiness, daftar resource, error 404, dan `requestId` sebelum pengumpulan |
+| 34 | [Template Pengumpulan UAS — `pertemuan-16/TEMPLATE-PENGUMPULAN-UAS.md`](./pertemuan-16/TEMPLATE-PENGUMPULAN-UAS.md) | Contoh struktur folder dan kerangka README untuk menyiapkan project serta menyerahkannya ke repository GitHub kelas |
 
 ## Referensi Terkait
 
