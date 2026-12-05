@@ -218,7 +218,7 @@ Jika memilih menggunakan Docker, cantumkan cara menjalankan `Dockerfile` dan `co
 
 Nama dan domain final project bebas dipilih. Mahasiswa boleh melanjutkan mini project Pertemuan 8 atau memilih use case baru; mini project tersebut bukan topik wajib. Contoh berikut menggunakan project fiktif **API Inventaris Barang** untuk memperlihatkan pengembangan bertahap: fondasi pada Pertemuan 1–7, mini project pada Pertemuan 8, lalu pengembangan fitur dan kualitas pada Pertemuan 9–15. Topik yang sama boleh dipilih mahasiswa lain, tetapi implementasi dan dokumen harus dikerjakan secara individual. Nama, teknologi, endpoint, hasil pengujian, dan keputusan di bawah hanya ilustrasi. Ganti semuanya dengan informasi project Anda dan catat hasil pengujian yang benar-benar Anda peroleh.
 
-````markdown
+
 # API Inventaris Barang — Contoh Final Project Backend
 
 ## Identitas
@@ -359,4 +359,4 @@ Sebagai eksperimen opsional, contoh ini menggunakan `Dockerfile` dan `compose.ya
 ## Penggunaan AI
 
 Contoh ini menggunakan AI untuk menyusun draf dokumentasi OpenAPI. Draf dibandingkan dengan route dan response aktual, lalu setiap endpoint diperiksa melalui test sebelum dokumentasi digunakan.
-````
+
