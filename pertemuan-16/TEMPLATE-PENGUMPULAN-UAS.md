@@ -80,6 +80,8 @@ Struktur ini hanya contoh. Sesuaikan nama berkas dan folder dengan project, teta
 
 Salin seluruh kerangka berikut ke `UAS/README.md`. Ganti teks dalam tanda kurung siku dengan informasi project Anda dan hapus bagian opsional yang tidak digunakan.
 
+Contoh praktikum menggunakan SQLite sebagai database. Jika project Anda menggunakan PostgreSQL atau database lain, tuliskan prasyarat layanan database, provider/driver yang dipakai, konfigurasi environment, langkah migration dan seed, serta cara menjalankan test. Untuk Prisma, pastikan provider pada schema dan migration sesuai dengan database yang dipilih; jangan hanya mengganti nilai `DATABASE_URL` tanpa menyiapkan migration dan menguji ulang aplikasi.
+
 ````markdown
 # [Nama Project] — Final Project Backend
 
@@ -239,19 +241,19 @@ Nama dan domain final project bebas dipilih. Mahasiswa boleh melanjutkan mini pr
 
 ## Tahap Pengembangan Project
 
-- **Pertemuan 1–7 — Fondasi:** Project dimulai dengan pemahaman runtime Node.js, HTTP, dan struktur API. Endpoint dan operasi CRUD disusun, lalu data barang dan kategori disimpan pada database.
+- **Pertemuan 1–7 — Fondasi:** Project dimulai dengan pemahaman runtime Node.js, HTTP, dan struktur API. Endpoint dan operasi CRUD disusun, lalu data barang dan kategori disimpan menggunakan SQLite.
 - **Pertemuan 8 — Mini project:** Mini project awal berupa API inventaris sederhana untuk melihat, menambah, memperbarui, dan menghapus data barang.
 - **Pertemuan 9–15 — Pengembangan:** Mini project dilengkapi authentication menggunakan JWT, authorization berbasis role, validasi dan pengamanan masukan, error handling terpusat, logging dengan `requestId`, test, dan dokumentasi OpenAPI. Deployment dengan Docker dicoba sebagai eksperimen opsional.
 
 ## Fitur dan Teknologi
 
 - **Fitur utama:** Login pengguna, pengelolaan barang dan kategori, pencatatan barang masuk/keluar, serta pemeriksaan stok.
-- **Teknologi:** Node.js 26, Express.js 5, TypeScript, SQLite, dan Prisma ORM.
-- **Prasyarat:** Node.js 26, npm, serta SQLite atau Docker.
+- **Teknologi:** Node.js 22.12, Express.js 5, TypeScript, SQLite, dan Prisma ORM.
+- **Prasyarat:** Node.js 22.12 dan npm. Contoh ini menggunakan SQLite sehingga tidak memerlukan server database terpisah. Jika memilih PostgreSQL, sediakan server PostgreSQL dan konfigurasi koneksinya.
 
 ## Menyiapkan dan Menjalankan Project
 
-1. Pastikan Node.js 26 dan database tersedia.
+1. Pastikan Node.js 22.12 dan npm tersedia.
 2. Pasang dependency:
 
    ```bash
@@ -259,7 +261,7 @@ Nama dan domain final project bebas dipilih. Mahasiswa boleh melanjutkan mini pr
    ```
 
 3. Salin `.env.example` menjadi `.env`, lalu isi konfigurasi lokal. Jangan commit `.env`.
-4. Siapkan database:
+4. Siapkan database. Contoh ini memakai SQLite; migration membuat atau memperbarui berkas database sesuai konfigurasi Prisma. Jika menggunakan PostgreSQL, pastikan server tersedia dan `DATABASE_URL` menunjuk ke database tersebut sebelum menjalankan migration.
 
    ```bash
    npx prisma migrate deploy
@@ -284,7 +286,7 @@ Nama dan domain final project bebas dipilih. Mahasiswa boleh melanjutkan mini pr
 
 | Nama variabel | Tujuan | Wajib |
 |:--|:--|:--:|
-| `DATABASE_URL` | Alamat koneksi database | Ya |
+| `DATABASE_URL` | SQLite: `file:./dev.db`; PostgreSQL: `postgresql://USER:PASSWORD@HOST:5432/DB?schema=public` | Ya |
 | `JWT_SECRET` | Kunci penandatanganan token JWT | Ya |
 | `PORT` | Port aplikasi; contoh nilai nonrahasia: `3016` | Tidak |
 
@@ -347,13 +349,13 @@ flowchart LR
 
 ## Deployment (Opsional)
 
-Sebagai eksperimen opsional, contoh ini menggunakan `Dockerfile` dan `compose.yaml` untuk menjalankan aplikasi bersama SQLite. Build aplikasi dilakukan dengan `npm run build`, kemudian service dijalankan menggunakan `docker compose up --build`. Nilai environment production disediakan melalui konfigurasi deployment dan tidak ditulis ke repository. Docker dan deployment online bukan persyaratan UAS.
+Sebagai eksperimen opsional, contoh ini tidak melakukan deployment online dan menggunakan SQLite untuk menjalankan project secara lokal. Jika ingin bereksperimen dengan layanan hosting yang filesystem-nya sementara, jangan mengandalkan berkas SQLite lokal untuk menyimpan data secara persisten. Salah satu alternatif adalah menggunakan PostgreSQL terkelola, misalnya Supabase Free; sesuaikan provider Prisma, `DATABASE_URL`, dan migration, lalu uji ulang project. Docker dan deployment online bukan persyaratan UAS.
 
 ## Keputusan Teknis dan Retrospektif
 
 - **Keputusan:** SQLite digunakan untuk menyimpan barang, kategori, pengguna, dan mutasi stok; Prisma digunakan untuk akses database dan migration.
-- **Alasan:** Relasi antarentitas dan kebutuhan konsistensi transaksi stok sesuai untuk database relasional.
-- **Konsekuensi atau batasan:** Perubahan skema memerlukan migration. Contoh ini belum menerapkan sinkronisasi stok dengan sistem eksternal.
+- **Alasan:** SQLite memudahkan project dijalankan secara lokal tanpa menyiapkan server database terpisah, sementara kebutuhan relasi dan transaksi tetap dapat dipenuhi.
+- **Konsekuensi atau batasan:** Perubahan skema memerlukan migration. Jika database diganti ke PostgreSQL, provider dan migration perlu disesuaikan serta diuji kembali. Contoh ini belum menerapkan sinkronisasi stok dengan sistem eksternal.
 - **Perbaikan berikutnya:** Menambah laporan stok berkala dan pengujian beban untuk endpoint daftar barang.
 
 ## Penggunaan AI
