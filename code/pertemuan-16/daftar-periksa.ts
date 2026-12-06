@@ -4,10 +4,20 @@
  *         dasar yang harus dimiliki setiap final project: liveness, readiness,
  *         daftar resource, bentuk error 404, dan korelasi request.
  * Cara menjalankan:
- *   node --experimental-strip-types daftar-periksa-demo.ts http://localhost:3015
+ *   node daftar-periksa.ts http://localhost:3015
+ *   (Node.js 22.12-22.17: tambahkan --experimental-strip-types)
  * Contoh pengujian: server yang berjalan pada port 3015 menghasilkan seluruh
- *                   baris berstatus LULUS dan exit code 0.
+ *                   baris berstatus LULUS dan exit code 0; server yang tidak
+ *                   berjalan menghasilkan GAGAL dan exit code 1.
+ *
+ * Catatan: butir pemeriksaan mengikuti kontrak contoh Pertemuan 15 (`/health`,
+ * `/ready`, `/api/buku`, `code` pada body error, dan `X-Request-Id`). Sesuaikan
+ * nama path dan field dengan kontrak final project Anda sebelum dipakai.
  */
+
+// Impor eksplisit menandai berkas sebagai ESM sehingga top-level await pada
+// pemeriksaan di bawah dapat dijalankan tanpa pembungkus fungsi async.
+import process from "node:process";
 
 /** Alamat dasar server; argumen pertama atau nilai bawaan port Pertemuan 15. */
 const alamatDasar = process.argv[2] ?? "http://localhost:3015";
@@ -84,7 +94,10 @@ butir.push(await periksa("GET /api/buku/999999", async () => {
   const response = await ambil("/api/buku/999999");
   const body = await bacaObjek(response);
   if (response.status !== 404) throw new Error(`status ${response.status}, seharusnya 404`);
-  if (body.code !== "NOT_FOUND") throw new Error(`code ${String(body.code)}, seharusnya NOT_FOUND`);
+  // Kode error dibaca setelah tipe dipastikan string; nilai unknown tidak
+  // dikonversi paksa agar pesan kegagalan tetap dapat dibaca tanpa mengubah data.
+  const kode = typeof body.code === "string" ? body.code : "(tidak ada)";
+  if (kode !== "NOT_FOUND") throw new Error(`code ${kode}, seharusnya NOT_FOUND`);
   return "resource yang tidak ada memakai 404 dan kode NOT_FOUND";
 }));
 

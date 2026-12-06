@@ -1,0 +1,10 @@
+{
+  "name": "prak-backend-pertemuan-16",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Skrip pendukung pemeriksaan final project UAS tanpa dependency eksternal",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

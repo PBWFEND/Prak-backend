@@ -139,9 +139,11 @@ Node.js 22 dapat menjalankan berkas TypeScript melalui `--experimental-strip-typ
 Kode sumber memakai impor ber-ekstensi `.ts`, misalnya `import { app } from "./app.ts"`. Opsi `rewriteRelativeImportExtensions` mengubah ekstensi tersebut menjadi `.js` pada hasil kompilasi, sehingga `dist/server.js` dapat memuat `dist/app.js` tanpa penyesuaian manual. Tanpa opsi itu, hasil build akan mencari berkas `.ts` yang tidak disalin ke `dist/`.
 
 ```bash
-npm run build   # rm -rf dist && tsc -p tsconfig.build.json
+npm run build   # hapus dist/ lalu tsc -p tsconfig.build.json
 npm start       # node dist/server.js
 ```
+
+Skrip `build` menghapus `dist/` melalui `node -e` dan `node:fs`, bukan perintah `rm -rf`, agar perintah yang sama berjalan pada PowerShell, Bash, dan pipeline tanpa perbedaan sintaksis.
 
 Perintah build menghapus `dist/` lebih dahulu untuk mencegah berkas lama tertinggal dari kompilasi sebelumnya. Jika berkas lama dibiarkan, import yang sudah dihapus masih dapat ditemukan. Kondisi itu dapat menyembunyikan masalah pada source code.
 
@@ -604,14 +606,14 @@ Pastikan `node_modules/`, `dist/`, `.env`, dan berkas database tidak ikut di-*co
 
 ## 24. Persiapan menuju Pertemuan 16
 
-Pertemuan 16 adalah **UAS Final Project**, tempat seluruh kemampuan minggu 4 hingga 15 diuji melalui demonstrasi project dan tanya jawab. Siapkan:
+Pertemuan 16 adalah **UAS Final Project**. Penilaian dilakukan melalui repository yang Anda serahkan: source code, dokumentasi, pengujian, konfigurasi, dan bukti yang dapat diperiksa. Tidak ada demonstrasi di kelas. Siapkan:
 
 1. Mini project yang berjalan dari `dist/` dengan `npm start`, beserta dokumen OpenAPI dan client dari Pertemuan 14.
 2. Test suite yang lulus beserta keluarannya.
 3. README yang memuat cara menjalankan, daftar endpoint, dan variabel environment.
 4. Catatan keputusan teknis: alasan pemilihan struktur, penanganan error, dan cara konfigurasi divalidasi.
 
-Demonstrasi berlangsung terbatas, sehingga urutan yang akan ditunjukkan perlu dilatih. Siapkan satu alur utama, misalnya membuat data, membacanya kembali, lalu memperlihatkan bentuk error ketika masukan tidak valid.
+Latih pemeriksaan pada clone baru agar README dapat diikuti tanpa penjelasan lisan. Siapkan satu alur utama yang terdokumentasi, misalnya membuat data, membacanya kembali, lalu memperlihatkan bentuk error ketika masukan tidak valid.
 
 ## Lampiran: Kode Referensi
 

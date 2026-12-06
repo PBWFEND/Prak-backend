@@ -122,15 +122,15 @@ Milestone disusun berdasarkan `Timeline.md`, dikelompokkan per capaian CPMK deng
 - SI-VA: 28 Des 2026 (Minggu 16)
 - SI-VB: 29 Des 2026 (Minggu 16)
 
-**Tujuan:** Mahasiswa mampu mengumpulkan final project backend individual yang mencakup arsitektur, API, pengujian, keamanan, dan deployment.
+**Tujuan:** Mahasiswa mampu mengumpulkan final project backend individual yang mencakup arsitektur, API, pengujian, keamanan, dan dokumentasi, dengan deployment sebagai eksperimen opsional.
 
 ### Deliverables
 - [ ] Source code final project backend individual
 - [ ] README, dokumentasi API, dan bukti pengujian
-- [ ] Konfigurasi deployment dan catatan retrospektif
+- [ ] Konfigurasi environment, petunjuk menjalankan, dan catatan retrospektif
 
 ### Kriteria Selesai
-- Final project backend di-push ke repository GitHub kelas dengan aspek pengujian, keamanan, dokumentasi, dan deployment terpenuhi.
+- Final project backend di-push ke repository GitHub kelas dengan aspek pengujian, keamanan, dokumentasi, dan konfigurasi terpenuhi. Deployment online dan Docker tidak menjadi syarat kelulusan.
 
 ---
 

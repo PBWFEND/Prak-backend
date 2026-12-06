@@ -47,7 +47,7 @@
 
 ## 1. Keterkaitan Pertemuan dengan RPS OBE
 
-Pertemuan 14 berada di fase **Quality dan Delivery** pada CPMK118. Test suite dari Pertemuan 13 membuktikan bahwa endpoint berperilaku sesuai harapan. Dokumentasi API mengambil langkah berikutnya dengan menuliskan perilaku itu dalam bentuk yang dapat dibaca oleh pihak di luar tim backend. Deployment pada Pertemuan 15 dan presentasi akhir pada Pertemuan 16 memerlukan kontrak yang sudah jelas agar perubahan tidak menimbulkan perbedaan tafsiran.
+Pertemuan 14 berada di fase **Quality dan Delivery** pada CPMK118. Test suite dari Pertemuan 13 membuktikan bahwa endpoint berperilaku sesuai harapan. Dokumentasi API mengambil langkah berikutnya dengan menuliskan perilaku itu dalam bentuk yang dapat dibaca oleh pihak di luar tim backend. Deployment pada Pertemuan 15 dan pengumpulan final project pada Pertemuan 16 memerlukan kontrak yang sudah jelas agar perubahan tidak menimbulkan perbedaan tafsiran.
 
 ```mermaid
 timeline
